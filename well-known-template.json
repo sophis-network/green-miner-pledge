@@ -1,0 +1,26 @@
+{
+  "_comment": "Template for /.well-known/sophis-wallet.json — host this file under HTTPS at the organization's domain so anyone can cryptographically verify that a Sophis wallet address belongs to the legal entity claimed.",
+  "_about": "The combination of TLS (proves you control the domain) and the Dilithium signature (proves you control the wallet's private key) cryptographically binds the legal entity at this domain to the on-chain wallet address. Whoever decides to verify is responsible for cross-checking the legal_name field against the appropriate national registry (Receita Federal in Brazil, IRS in the US, Charity Commission in the UK, etc.).",
+
+  "version": 1,
+  "wallet": "sophis:qx0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmn",
+  "legal_name": "Acme Environmental Foundation",
+  "legal_jurisdiction": "BR",
+  "legal_registry_id": "CNPJ 12.345.678/0001-90",
+  "purpose": "Carbon offset and renewable energy projects",
+  "categories": ["Environmental"],
+  "issued_at": "2026-12-01T12:00:00Z",
+  "challenge": "I, Acme Environmental Foundation (CNPJ 12.345.678/0001-90, BR), claim ownership of Sophis wallet sophis:qx0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmn at 2026-12-01T12:00:00Z.",
+  "signature_dilithium": "<base64-encoded Dilithium ML-DSA-44 signature of the challenge field above, produced by the wallet's private key>",
+  "contact": {
+    "email": "contact@acme.example",
+    "website": "https://acme.example/",
+    "verification_page": "https://acme.example/sophis-wallet-verification"
+  },
+  "_verification_steps": [
+    "1. Confirm this file is served from the organization's claimed domain over HTTPS with a valid certificate.",
+    "2. Confirm the legal_name and legal_registry_id match the organization's public registry record (Receita / IRS / Charity Commission / etc.).",
+    "3. Decode the Dilithium signature and verify it against the wallet field's public key portion using the challenge field as the message. The wallet must be the same address as in the wallet field.",
+    "4. Confirm the issued_at timestamp is recent enough to be plausible (older than ~1 year is suspect; older than ~3 years should be re-issued)."
+  ]
+}
